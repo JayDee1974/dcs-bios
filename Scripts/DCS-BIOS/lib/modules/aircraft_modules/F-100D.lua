@@ -105,8 +105,6 @@ F_100D:define3PosTumb("DRAG_CHUTE", devices.BRAKES, 3001, 245, DRAG_CHUTE, "Drag
 
 -- Master Heading Indicator
 
--- Master Heading Indicator
-
 local MSTR_HDG = "Master Heading Indicator"
 
 F_100D:defineFloat("MSTR_HDG_COMPASS_CARD", 40, { 0, 1 }, MSTR_HDG, "Compass Card")
