@@ -223,6 +223,13 @@ F_100D:defineFloat("RMI_NEEDLE_2", 167, { 0, 1 }, RMI, "RMI Needle 2")
 
 -- TACAN Control Panel
 
+local TACAN = "TACAN Control Panel"
+
+F_100D:defineMultipositionSwitch("TCN_TACAN_MODE", devices.TACAN, 3001, 535, 4, 0.1, TACAN, "TACAN Function", { positions = { "OFF", "REC", "T/R", "A/A" } })
+F_100D:definePotentiometer("TCN_TACAN_VOL", devices.TACAN, 3003, 536, { 0, 1 }, TACAN, "TACAN Volume Control")
+F_100D:defineMultipositionSwitch("TCN_TCN_SGL", devices.TACAN, 3006, 537, 10, 0.1, TACAN, "TACAN Channel Selector Ones")
+F_100D:defineMultipositionSwitch("TCN_TCN_TEN", devices.TACAN, 3008, 538, 13, 0.05, TACAN, "TACAN Channel Selector Tens")
+
 -- J-4 Compass Control Panel
 
 local J4_COMP = "J-4 Compass Control Panel"
@@ -269,9 +276,18 @@ F_100D:defineMultipositionSwitch("AIRCON_CPT_TEMP_MASTER", devices.ECS, 3006, 46
 
 -- Standby Instrument Inverter Switch
 
+local STBY_INV = "Standby Instrument Inverter Switch"
+
+F_100D:defineToggleSwitch("STBY_INV_INST_COVER", devices.ELECTRICAL, 3011, 420, STBY_INV, "Standby Instrument Inverter Cover")
+F_100D:defineToggleSwitch("STBY_INV_INST_SWITCH", devices.ELECTRICAL, 3013, 421, STBY_INV, "Standby Instrument Inverter")
+
 -- Navigation Computer
 
 -- Flight Control Emergency Hydraulic Pump Lever
+
+local FLT_EMRG_HYD_PUMP = "Flight Control Emergency Hydraulic Pump Lever"
+
+F_100D:defineToggleSwitch("FLT_CTRL_EMERGENCY_HYD", devices.HYDRAULICS, 3023, 458, FLT_EMRG_HYD_PUMP, "Flight Control Emergency Hydraulic Pump")
 
 -- Cockpit Pressure Altitude Indicator
 
