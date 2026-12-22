@@ -209,13 +209,45 @@ F_100D:defineFloat("RMI_NEEDLE_2", 167, { 0, 1 }, RMI, "RMI Needle 2")
 -- Right Side
 -- Indicator and Caution Light Panel
 
+--elements["PNT_IFF_CAUTION"]			= test_light_dimmer				    (_("Caution Light"),devices.IFF, IFF.CAUTION,  IFF.CAUTION_DIMMER,  580, 581)
+--elements["PNT_650"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.GUIDE_VANE, 	       650)
+--elements["PNT_651"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.ANTI_SKID, 	       651)
+--elements["PNT_652"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.HEAT_VENT_OVERHEAT, 652)
+--elements["PNT_653"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.ENG_OIL_OVERHEAT,   653)
+--elements["PNT_654"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.EMER_FUEL_REG, 	   654)
+--elements["PNT_655"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.FLIGHT_SYS_FAIL,    655)
+--elements["PNT_656"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.INST_POWER_OFF, 	   656)
+--elements["PNT_657"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.AC_GEN, 	           657)
+--elements["PNT_658"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.DC_GEN, 	           658)
+--elements["PNT_659"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.EQUIP_AIR_OVERHEAT, 659)
+--elements["PNT_660"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.DROP_TANK_EMPTY,    660)
+--elements["PNT_661"]  		            = default_button			    (_("Warning Light"), 		        devices.LIGHTING, LIGHTING.AAR_READY, 	       661)
+
 -- Electrical Control Panel
 
 -- Oxygen Regulator Control Panel
 
+local OXY_PNL = "Oxygen Regulator Control Panel"
+
+F_100D:defineFloat("OXY_FLOW", 561, { 0, 1 }, OXY_PNL, "Oxygen Flow Indicator")
+F_100D:defineFloat("OXY_PRESSURE", 560, { 0, 1 }, OXY_PNL, "Oxygen Pessure Gauge")
+F_100D:defineSpringloaded_3PosTumb("OXYGEN_TEST", devices.OXYGEN, 3005, 3005, 562, OXY_PNL, "Oxygen Emergency/Test", { positions = { "TEST/MASK", "NORMAL", "EMERGENCY" } })
+F_100D:defineToggleSwitch("OXYGEN_NORM", devices.OXYGEN, 3003, 563, OXY_PNL, "Oxygen Oxygen Normal/100%", { positions = { "NORMAL", "100%" } })
+F_100D:defineToggleSwitch("OXYGEN_MAIN", devices.OXYGEN, 3001, 564, OXY_PNL, "Oxygen Oxygen On/Off")
+
 -- Liquid Oxygen Gauge
 
+local OXY_GG = "Liquid Oxygen Gauge"
+
+F_100D:defineFloat("OXY_LITERS", 425, { 0, 1 }, OXY_GG, "Liquid Oxygen Gauge")
+
 -- Canopy Alternate Emergency Jettison Handle
+
+local CAEJH = "Canopy Alternate Emergency Jettison Handle"
+
+F_100D:defineToggleSwitch("CANOPY_JETT_PIN", devices.CANOPY, 3003, 542, CAEJH, "Canopy Jettison Handle Pin")
+F_100D:defineToggleSwitch("CANOPY_JETT_LOCK", devices.CANOPY, 3005, 541, CAEJH, "Canopy Jettison Handle Lock")
+F_100D:defineToggleSwitch("CANOPY_JETT_HANDLE", devices.CANOPY, 3007, 540, CAEJH, "Canopy Jettison Handle")
 
 -- IFF/SIF Control Panel
 
