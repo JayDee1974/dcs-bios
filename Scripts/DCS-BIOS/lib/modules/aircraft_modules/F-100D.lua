@@ -221,6 +221,16 @@ F_100D:defineFloat("RMI_NEEDLE_2", 167, { 0, 1 }, RMI, "RMI Needle 2")
 
 -- Radio Compass Control Panel
 
+local ADF_CP = "Radio Compass Control Panel"
+
+F_100D:defineSpringloaded_3PosTumb("ADF_LOOP", devices.RADIO_COMPASS, 3009, 3009, 550, ADF_CP, "ADF Loop L-R", { positions = { "LEFT", "CENTER", "RIGHT" } })
+F_100D:defineMultipositionSwitch("ADF_BAND", devices.RADIO_COMPASS, 3003, 551, 4, 0.1, ADF_CP, "ADF Band Maid", { positions = { "100-200", "200-410", "410-850", "850-1750" } })
+F_100D:defineToggleSwitch("ADF_CW", devices.RADIO_COMPASS, 3010, 552, ADF_CP, "ADF Voice/CW")
+F_100D:defineMultipositionSwitch("ADF_MODE", devices.RADIO_COMPASS, 3001, 553, 5, 0.1, ADF_CP, "ADF Mode Dial", { positions = { "OFF", "COMP", "ANT", "LOOP", "CONT" } })
+F_100D:defineRotary("ADF_TUNE", devices.RADIO_COMPASS, 3005, 554, ADF_CP, "ADF Tune")
+F_100D:definePotentiometer("ADF_VOL", devices.RADIO_COMPASS, 3012, 555, { 0, 1 }, ADF_CP, "ADF Volume")
+F_100D:defineFloat("ADF_FREQ_READOUT", 556, { 0, 1 }, ADF_CP, "ADF Frequency Card")
+
 -- TACAN Control Panel
 
 local TACAN = "TACAN Control Panel"
@@ -282,6 +292,13 @@ F_100D:defineToggleSwitch("STBY_INV_INST_COVER", devices.ELECTRICAL, 3011, 420, 
 F_100D:defineToggleSwitch("STBY_INV_INST_SWITCH", devices.ELECTRICAL, 3013, 421, STBY_INV, "Standby Instrument Inverter")
 
 -- Navigation Computer
+
+local NAV_COMP = "Navigation Computer"
+
+F_100D:defineToggleSwitch("NAV_CMP_BATORI", devices.JET_COMPUTER, 3001, 430, NAV_COMP, "Jet Computer Show/Hide")
+F_100D:defineToggleSwitch("NAV_CMP_BATORI_FLIP", devices.JET_COMPUTER, 3003, 431, NAV_COMP, "Flip Jet Computer")
+F_100D:defineRotary("NAV_CMP_BATORI_NAV", devices.JET_COMPUTER, 3005, 432, NAV_COMP, "Navigation Card Adjust")
+F_100D:defineRotary("NAV_CMP_BATORI_DRIFT", devices.JET_COMPUTER, 3008, 433, NAV_COMP, "Drift Card Adjust")
 
 -- Flight Control Emergency Hydraulic Pump Lever
 
